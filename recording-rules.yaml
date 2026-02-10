@@ -1,0 +1,12 @@
+groups:
+- name: node-recording-rules
+  interval: 1m
+  rules:
+  - record: node:cpu_usage:percent
+    expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) by (instance))
+
+  - record: node:memory_usage:percent
+    expr: 100 * (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes))
+
+  - record: node:disk_usage:percent
+    expr: 100 * (1 - (node_filesystem_free_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}))
